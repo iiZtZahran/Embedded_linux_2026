@@ -1,9 +1,9 @@
 # Embedded_linux_2026
 
-Custom Yocto HMI image for the Raspberry Pi 3 B+, 64-bit, built on Yocto 6.0 (Wrynose) and Qt 6.12.
+Custom Yocto HMI image for the Raspberry Pi 3 B+, 64-bit, built on Yocto 6.0.5 (Wrynose) and Qt 6.12.1.
 
 - `meta-raspi-hmi/`: the project's own Yocto layer
-- `kas/raspi-hmi.yml`: the machine, layer versions and build settings
+- `kas/raspi-hmi.yml`: the machine, pinned layer versions and build settings
 
 For now the configuration builds the standard `core-image-base`. The HMI image with SSH, Matchbox and the Qt app comes in later steps.
 
