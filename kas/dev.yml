@@ -1,0 +1,9 @@
+# Bench testing only: root logs in without a password on the console and over SSH.
+# Never use it for a device on an untrusted network.
+# Build with: kas build kas/raspi-hmi.yml:kas/dev.yml
+header:
+  version: 19
+
+local_conf_header:
+  dev-login: |
+    EXTRA_IMAGE_FEATURES += "empty-root-password allow-empty-password allow-root-login"
