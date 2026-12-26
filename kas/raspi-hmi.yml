@@ -1,0 +1,52 @@
+# Build configuration for the Raspberry Pi 3 B+ HMI image.
+# Build with: kas build kas/raspi-hmi.yml
+header:
+  version: 19
+
+machine: raspberrypi3-64
+distro: poky
+target: core-image-base
+
+defaults:
+  repos:
+    branch: wrynose
+
+repos:
+  embedded-linux-2026:
+    layers:
+      meta-raspi-hmi:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: "2.18"
+    layers: {}
+
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    layers:
+      meta:
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    layers:
+      meta-poky:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    layers:
+      meta-oe:
+      meta-python:
+
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+
+  meta-qt6:
+    url: https://code.qt.io/yocto/meta-qt6.git
+    branch: "6.12"
+
+local_conf_header:
+  raspberrypi: |
+    # The Pi 3 B+ Wi-Fi and Bluetooth firmware is blocked until this licence flag is accepted.
+    LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
+    # Serial console on the GPIO header, to see boot messages without a screen.
+    ENABLE_UART = "1"
