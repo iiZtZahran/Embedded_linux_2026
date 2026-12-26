@@ -1,9 +1,12 @@
-SUMMARY = "HMI image for the Raspberry Pi 3 B+ with SSH, Wi-Fi and Bluetooth"
+SUMMARY = "HMI image for the Raspberry Pi 3 B+ with a Qt GUI, SSH, Wi-Fi and Bluetooth"
 LICENSE = "MIT"
 
 IMAGE_FEATURES += "ssh-server-openssh"
 
 inherit core-image
+
+# X is started by the graphical target.
+SYSTEMD_DEFAULT_TARGET = "graphical.target"
 
 IMAGE_INSTALL += " \
     connman \
@@ -12,6 +15,7 @@ IMAGE_INSTALL += " \
     iw \
     wireless-regdb-static \
     bluez5 \
+    packagegroup-hmi-gui \
 "
 
 # The machine only recommends these, so a blocked licence would silently drop them.

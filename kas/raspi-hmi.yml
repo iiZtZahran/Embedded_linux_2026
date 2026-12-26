@@ -60,3 +60,6 @@ local_conf_header:
     INIT_MANAGER = "systemd"
     # ConnMan manages the network and DNS, so leave out the systemd services that do the same.
     PACKAGECONFIG:remove:pn-systemd = "networkd resolved nss-resolve"
+  terminal: |
+    # Otherwise xinit also brings in rxvt-unicode.
+    PREFERRED_RPROVIDER_virtual-x-terminal-emulator = "xterm"
