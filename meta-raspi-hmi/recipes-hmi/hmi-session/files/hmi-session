@@ -1,0 +1,50 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+#
+# X session for the HMI. Started as x-session-manager by
+# /etc/X11/Xsession.d/90XWindowManager.sh. When this script exits, xinit stops
+# the X server and systemd restarts xserver-nodm.service.
+
+RESTART_DELAY=2
+wm_pid=
+app_pid=
+
+stop_session() {
+    trap - EXIT HUP INT TERM
+    for pid in $app_pid $wm_pid; do
+        kill "$pid" 2>/dev/null
+    done
+    wait $app_pid $wm_pid 2>/dev/null
+    exit "$1"
+}
+trap 'stop_session $?' EXIT
+trap 'stop_session 0' HUP INT TERM
+
+export QT_QPA_PLATFORM=xcb
+
+# Keep the screen on: no screen saver, no blanking, no monitor power saving.
+xset s off
+xset s noblank
+xset -dpms
+
+while :; do
+    # First pass, or the window manager died since the last one.
+    if [ -z "$wm_pid" ] || ! kill -0 "$wm_pid" 2>/dev/null; then
+        matchbox-window-manager -use_titlebar no &
+        wm_pid=$!
+    fi
+
+    hmidemo &
+    app_pid=$!
+    wait "$app_pid"
+    status=$?
+    app_pid=
+
+    echo "hmi-session: hmidemo exited with status $status, restarting in ${RESTART_DELAY}s" >&2
+    # In the background, so that a stop signal is handled at once.
+    sleep "$RESTART_DELAY" &
+    wait $!
+
+    # Do not keep starting the application when the X server is gone.
+    xset q >/dev/null 2>&1 || exit 1
+done
