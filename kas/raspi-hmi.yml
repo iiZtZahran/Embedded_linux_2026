@@ -1,0 +1,58 @@
+# Build configuration for the Raspberry Pi 3 B+ HMI image.
+# Build with: kas build kas/raspi-hmi.yml
+header:
+  version: 19
+
+machine: raspberrypi3-64
+distro: poky
+target: core-image-base
+
+repos:
+  embedded-linux-2026:
+    layers:
+      meta-raspi-hmi:
+
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    tag: yocto-6.0.5
+    commit: 6e260eb6ab1631607ea414d9ff8ede1155faa5d9
+    layers: {}
+
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    tag: yocto-6.0.5
+    commit: 16a03ed6c2db2fa1d7edac4f288a74958a00eb9f
+    layers:
+      meta:
+
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    tag: yocto-6.0.5
+    commit: e941c69844c28fc40c4f149251f7281207525abe
+    layers:
+      meta-poky:
+
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: wrynose
+    commit: bb4179b4cd0fb7ad7774db3c3cf3e1faac2ce915
+    layers:
+      meta-oe:
+      meta-python:
+
+  meta-raspberrypi:
+    url: https://git.yoctoproject.org/meta-raspberrypi
+    branch: wrynose
+    commit: 809418d583e39c6747c3c81f9d2f2c26aa78930c
+
+  meta-qt6:
+    url: https://code.qt.io/yocto/meta-qt6.git
+    tag: v6.12.1
+    commit: 62cf7e0ea679f5c3b8afea1f311e66569216b605
+
+local_conf_header:
+  raspberrypi: |
+    # The Pi 3 B+ Wi-Fi and Bluetooth firmware is blocked until this licence flag is accepted.
+    LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch"
+    # Serial console on the GPIO header, to see boot messages without a screen.
+    ENABLE_UART = "1"

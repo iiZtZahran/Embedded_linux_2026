@@ -1,0 +1,8 @@
+build/
+bitbake/
+openembedded-core/
+meta-yocto/
+meta-openembedded/
+meta-raspberrypi/
+meta-qt6/
+.kas_shell_history
