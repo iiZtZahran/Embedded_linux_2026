@@ -46,13 +46,16 @@ RDEPENDS:${PN} += "\
 RDEPENDS:${PN} += "ca-certificates"
 
 # GStreamer elements that play MP3, FLAC, Ogg Vorbis and WAV through ALSA.
+# Qt's player does not start without videoconvertscale, even for sound only.
 RDEPENDS:${PN} += "\
     gstreamer1.0-plugins-base-alsa \
     gstreamer1.0-plugins-base-audioconvert \
     gstreamer1.0-plugins-base-audioresample \
     gstreamer1.0-plugins-base-ogg \
     gstreamer1.0-plugins-base-playback \
+    gstreamer1.0-plugins-base-app \
     gstreamer1.0-plugins-base-typefindfunctions \
+    gstreamer1.0-plugins-base-videoconvertscale \
     gstreamer1.0-plugins-base-volume \
     gstreamer1.0-plugins-base-vorbis \
     gstreamer1.0-plugins-good-audioparsers \
