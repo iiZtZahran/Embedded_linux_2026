@@ -63,3 +63,7 @@ local_conf_header:
   terminal: |
     # Otherwise xinit also brings in rxvt-unicode.
     PREFERRED_RPROVIDER_virtual-x-terminal-emulator = "xterm"
+  hmi: |
+    # Only what the app uses. The default also brings in PulseAudio, Qt Quick 3D and GeoClue.
+    PACKAGECONFIG:pn-qtmultimedia = "alsa gstreamer qml"
+    PACKAGECONFIG:pn-qtpositioning = "qml"

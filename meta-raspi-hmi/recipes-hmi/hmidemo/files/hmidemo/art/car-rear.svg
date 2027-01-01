@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="0.45" stop-color="#cfd5de"/><stop offset="0.75" stop-color="#9aa3b0"/><stop offset="1" stop-color="#6d7683"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aab3c0"/><stop offset="1" stop-color="#e3e8ee"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39424f"/><stop offset="1" stop-color="#12161c"/></linearGradient>
+<radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000000" stop-opacity="0.65"/><stop offset="0.6" stop-color="#000000" stop-opacity="0.4"/><stop offset="1" stop-color="#000000" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="100" cy="146" rx="98" ry="13" fill="url(#shadow)"/>
+<rect x="24" y="112" width="27" height="36" rx="7" fill="#14171b"/>
+<rect x="149" y="112" width="27" height="36" rx="7" fill="#14171b"/>
+<path d="M27 62 L12 60 Q7 60 8 66 Q9 71 15 71 L29 70 Z" fill="#b4bcc8"/>
+<path d="M173 62 L188 60 Q193 60 192 66 Q191 71 185 71 L171 70 Z" fill="#b4bcc8"/>
+<path d="M42 66 C52 44 58 30 68 25 C80 20 120 20 132 25 C142 30 148 44 158 66 Z" fill="url(#roof)"/>
+<path d="M51 65 C59 47 64 36 72 32 C84 28 116 28 128 32 C136 36 141 47 149 65 Q100 59 51 65 Z" fill="url(#glass)"/>
+<path d="M74 34 C84 30.500 100 30 108 30.300 L88 61.500 L59 63.500 C65 49 69 38 74 34 Z" fill="#ffffff" opacity="0.07"/>
+<path d="M42 64 Q100 57 158 64 C170 67 178 76 180 90 L181 116 Q181 132 168 134 L32 134 Q19 132 19 116 L20 90 C22 76 30 67 42 64 Z" fill="url(#body)"/>
+<path d="M44 67 Q100 60 156 67" fill="none" stroke="#ffffff" stroke-width="1.500" opacity="0.8"/>
+<path d="M24 80 Q100 73 176 80 L178 90 Q100 84 22 90 Z" fill="#23070a"/>
+<path d="M25 82 Q100 75.500 175 82 L176 86 Q100 79.500 24 86 Z" fill="#c3202c"/>
+<path d="M62 97 H138 L134 113 H66 Z" fill="#8b94a1" opacity="0.55"/>
+<rect x="80" y="100" width="40" height="10" rx="2" fill="#f3f5f8"/>
+<path d="M22 118 Q100 124 178 118 L176 128 Q172 136 162 136 L38 136 Q28 136 24 128 Z" fill="#242931"/>
+<path d="M70 129 H130 L126 136 H74 Z" fill="#111419"/>
+<rect x="30" y="121" width="16" height="3.500" rx="1.700" fill="#8d1620"/>
+<rect x="154" y="121" width="16" height="3.500" rx="1.700" fill="#8d1620"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 300">
+<defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4" stop-opacity="0"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0.75"/></linearGradient></defs>
+<path d="M40 28 L8 0 L74 0 L62 20 Z" fill="url(#beam)"/>
+<path d="M120 28 L152 0 L86 0 L98 20 Z" fill="url(#beam)"/>
+</svg>
